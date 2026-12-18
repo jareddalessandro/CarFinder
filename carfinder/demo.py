@@ -44,7 +44,8 @@ def demo_config():
         "searches": [{"make": "Hyundai", "model": "Palisade", "years": [2026, 2027]},
                      {"make": "Kia", "model": "Telluride", "years": [2027]},
                      {"make": "Kia", "model": "Telluride", "years": [2025], "hybrid_only": False}],
-        "filters": {"max_used_miles": 30000, "trims": {}},
+        # The sample data is hybrid AWD SUVs, so the demo turns those filters on.
+        "filters": {"hybrid_only": True, "awd_only": True, "max_used_miles": 30000, "trims": {}},
         "autodev": {"page_size": 100},
         "report": {"output_dir": str(ROOT / "reports" / "demo")},
         "data_dir": str(ROOT / "data" / "demo"),

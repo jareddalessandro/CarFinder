@@ -5,31 +5,33 @@ location:
   zip: "10001"          # center of the search
   radius_miles: 250     # how far from the ZIP to look
 
-# What to search for. Each entry is one auto.dev query (results are paged
-# cheapest-first, so the best prices are always fetched first).
-# An entry can override two filters for just its years:
-#   hybrid_only: false   - allow gas (e.g. a model year that had no hybrid)
-#   trims: [EX, SX]      - its own trim list instead of filters.trims
+# What to search for: replace these examples with the cars you want.
+# Each entry is one auto.dev query (results are paged cheapest-first, so the
+# best prices are always fetched first). Use the make and model names as
+# dealers list them (e.g. "Toyota" / "RAV4", "Honda" / "CR-V").
+# An entry can override two filters for just its own years:
+#   hybrid_only: true    - only hybrids for this search (or false to allow gas)
+#   trims: [XLE, Limited] - its own trim list instead of filters.trims
 searches:
-  - make: Hyundai
-    model: Palisade
-    years: [2026, 2027]
-  - make: Kia
-    model: Telluride
-    years: [2027]
-  # - make: Kia
-  #   model: Telluride
-  #   years: [2025]
-  #   hybrid_only: false   # previous generation: gas V6 only
+  - make: Toyota
+    model: RAV4
+    years: [2025, 2026]
+  - make: Honda
+    model: CR-V
+    years: [2025, 2026]
+  # - make: Toyota
+  #   model: RAV4
+  #   years: [2024]
+  #   hybrid_only: true    # only the hybrid for this older year
 
 filters:
-  hybrid_only: true
-  awd_only: true
+  hybrid_only: false             # true = hybrids only (plug-in hybrids don't count)
+  awd_only: false                # true = AWD only (listings marked 4WD may be missed)
   # Keep listings where hybrid/AWD could not be confirmed (missing data, or the
   # dealer listing and the VIN decode disagree). They're flagged in the report.
   include_unverified: true
   conditions: [new, used, cpo]   # any of: new, used, cpo
-  max_price: null                # e.g. 60000, or null for no cap
+  max_price: null                # e.g. 40000, or null for no cap
   max_used_miles: 30000          # used/CPO only; null for no cap
   # Hide listings priced above the median of comparable listings (same model,
   # year, trim, new/used). Medians still use every listing.
@@ -39,13 +41,14 @@ filters:
   exclude_accidents: true        # drop used cars with any reported accident
   require_history: false         # true = also drop used cars with no history data
   # Optional trim allow-list per model. Matching is case-insensitive, ignores
-  # "Hybrid"/"AWD" and word order, and needs every word: "SX-Prestige" matches
-  # "Hybrid X-Line SX-Prestige", "X-Line SX" matches "SX X-Line", "EX" matches
-  # "EX X-Pro", but "SX" does not match "SX-Prestige".
+  # "Hybrid"/"AWD" and word order, and needs every word: "XLE Premium" matches
+  # "Hybrid XLE Premium", "Sport Touring" matches "Touring Sport", "XLE"
+  # matches "XLE Premium", but "EX" does not match "EX-L" (hyphenated names
+  # count as one word).
   # Leave a model out (or empty) to accept every trim.
   trims: {}
-  #   Palisade: [SEL Premium, Limited, Calligraphy]
-  #   Telluride: [SX, SX-Prestige, X-Pro]
+  #   RAV4: [XLE Premium, Limited]
+  #   CR-V: [EX-L, Sport Touring]
 
 autodev:
   # Free plan = 1,000 calls/month. The script spreads this evenly over the

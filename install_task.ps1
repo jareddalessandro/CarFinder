@@ -27,7 +27,7 @@ $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit
     -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -RunOnlyIfNetworkAvailable
 
 Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger -Settings $settings `
-    -Description "Searches for hybrid AWD Palisade/Telluride deals (CarFinder)" -Force | Out-Null
+    -Description "Searches for car deals near you (CarFinder)" -Force | Out-Null
 
 Write-Host "Scheduled '$TaskName' daily at $At."
 Write-Host "Run it now with:  Start-ScheduledTask -TaskName '$TaskName'"

@@ -12,7 +12,7 @@ log = logging.getLogger(__name__)
 RESPONSES_URL = "https://api.openai.com/v1/responses"
 
 PROMPT = """You are a car-buying research assistant. Today is {today}.
-The buyer wants AWD only, new or lightly used, in any of:
+The buyer wants {wants}, in any of:
 {vehicles}
 and will travel up to {radius} miles from ZIP {zip}. They are BUYING (cash or a loan),
 not leasing: ignore lease offers and lease payments entirely.
@@ -72,11 +72,21 @@ def build_prompt(cfg, today: date):
     for s in cfg["searches"]:
         trims = analyze.trims_for(s, cfg)
         lines.append(f"- {'/'.join(map(str, s['years']))} {s['make']} {s['model']}: "
-                     + ("hybrid powertrain only" if analyze.wants_hybrid(s, cfg) else "gas powertrain")
+                     + ("hybrid powertrain only" if analyze.wants_hybrid(s, cfg) else "any powertrain")
                      + (f", trims {', '.join(trims)}" if trims else ""))
     vehicles = "\n".join(lines)
     makes = ", ".join(sorted({s["make"] for s in cfg["searches"]}))
-    return PROMPT.format(today=today.isoformat(), vehicles=vehicles, makes=makes,
+    f = cfg["filters"]
+    conditions = {c.lower() for c in f["conditions"]}
+    if conditions == {"new"}:
+        wants = "new cars only"
+    elif "new" not in conditions:
+        wants = "used cars only" if "used" in conditions else "certified pre-owned cars only"
+    else:
+        wants = "new or lightly used cars"
+    if f["awd_only"]:
+        wants = "AWD " + wants
+    return PROMPT.format(today=today.isoformat(), vehicles=vehicles, makes=makes, wants=wants,
                          radius=cfg["location"]["radius_miles"], zip=cfg["location"]["zip"])
 
 

@@ -11,8 +11,8 @@ DEFAULTS = {
     "location": {"zip": None, "radius_miles": 250},
     "searches": [],
     "filters": {
-        "hybrid_only": True,
-        "awd_only": True,
+        "hybrid_only": False,
+        "awd_only": False,
         "include_unverified": True,
         "conditions": ["new", "used", "cpo"],
         "max_price": None,

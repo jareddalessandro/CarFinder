@@ -169,7 +169,7 @@ def run(cfg, today=None, session=None, send_email=True, run_scout=True, demo=Fal
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description="Daily SUV deal finder.")
+    p = argparse.ArgumentParser(description="Daily car deal finder.")
     p.add_argument("--config", help="path to config.yaml (default: project folder)")
     p.add_argument("--no-email", action="store_true", help="don't send email this run")
     p.add_argument("--no-scout", action="store_true", help="skip the OpenAI web search this run")
